@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 class SanPham {
@@ -11,11 +12,16 @@ private:
 
 public:
     SanPham() : tenHang(""), soLuong(0), donGia(0) {}
-
+public:
+	string getTenHang() const {
+		return tenHang;
+	}
+	double tinhThanhTien() const{
+		return soLuong * donGia;
+	}
     void nhap() {
         cout << "Nhap ten hang hoa / dich vu: ";
-        cin.ignore();
-        getline(cin, tenHang);
+        getline(cin >> ws, tenHang);
         cout << "Nhap so luong (SL): ";
         cin >> soLuong;
         cout << "Nhap don gia: ";
@@ -29,10 +35,50 @@ public:
     void setSoLuong(int sl) { soLuong = sl; }
     void setDonGia(double gia) { donGia = gia; }
 };
+
 class QuanLyHoaDon {
 private:
+	string maHD;
+	string ngayLap;
+	string tenKhachHang;
+	string soDienThoai;
+	double thueVat;
+	double chietKhau;
     vector<SanPham> danhSach;
 public:
+	void sapXepTheoTen() {
+		for (int i = 0; i < (int)danhSach.size()-1; i++){
+			for (int j = i+1; j < (int)danhSach.size(); j++){
+				if(danhSach[i].getTenHang() > danhSach[j].getTenHang()){
+					swap(danhSach[i], danhSach[j]);//Ðôi chô sp
+				}
+			}
+		}
+	}
+	QuanLyHoaDon() {
+		maHD = "HD01";
+		ngayLap = "01/01/2026";
+		tenKhachHang = "Khong co";
+		soDienThoai = "Khong co";
+		thueVat = 8;
+		chietKhau = 10;
+	}
+	void nhapThongTinChung() {
+		cout << "\n--- NHAP THONG TIN HOA DON ---\n";
+		cout << "Nhap ma hoa don: ";
+		getline(cin >> ws, maHD);
+		cout << "Ngay lap: ";
+		getline(cin, ngayLap);
+		cout << "Ten khach hang: ";
+		getline(cin, tenKhachHang);
+		cout << "So dien thoai: ";
+		getline(cin, soDienThoai);
+		cout << "Thue VAT: ";
+		cin >> thueVat;
+		cout << "Chiet khau: ";
+		cin >> chietKhau;
+		
+	}
     void them() {
         cout << "\n--- 1. TAO / THEM MAT HANG ---\n";
         SanPham sp;
